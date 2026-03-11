@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>European Wine Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <h1 class="logo">European Wine Explorer</h1>
+            <p class="tagline">Discover the finest wines from Europe's legendary regions</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Filter Panel -->
+        <section id="filter-section" class="filter-section">
+            <div class="container">
+                <h2 class="section-title">Find Your Perfect Wine</h2>
+                <p class="section-subtitle">Adjust the sliders to match your taste preferences. Matching regions will be highlighted on the map.</p>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Wine Color</label>
+                        <div class="color-buttons">
+                            <button class="color-btn active" data-color="all">All</button>
+                            <button class="color-btn" data-color="red">Red</button>
+                            <button class="color-btn" data-color="white">White</button>
+                            <button class="color-btn" data-color="rosé">Ros&eacute;</button>
+                            <button class="color-btn" data-color="sparkling">Sparkling</button>
+                            <button class="color-btn" data-color="fortified">Fortified</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <div class="price-buttons">
+                            <button class="price-btn active" data-price="all">All</button>
+                            <button class="price-btn" data-price="budget">$ Budget<br><small>&lt; &euro;10</small></button>
+                            <button class="price-btn" data-price="value">$$ Value<br><small>&euro;10-25</small></button>
+                            <button class="price-btn" data-price="premium">$$$ Premium<br><small>&euro;25-60</small></button>
+                            <button class="price-btn" data-price="luxury">$$$$ Luxury<br><small>&euro;60+</small></button>
+                        </div>
+                    </div>
+                    <div class="slider-filters">
+                        <div class="slider-group">
+                            <label>Body <span class="slider-value" id="body-value">Any</span></label>
+                            <input type="range" id="body-filter" min="0" max="5" value="0" step="1">
+                            <div class="slider-labels"><span>Any</span><span>Light</span><span>Medium</span><span>Full</span></div>
+                        </div>
+                        <div class="slider-group">
+                            <label>Tannins <span class="slider-value" id="tannins-value">Any</span></label>
+                            <input type="range" id="tannins-filter" min="0" max="5" value="0" step="1">
+                            <div class="slider-labels"><span>Any</span><span>Low</span><span>Medium</span><span>High</span></div>
+                        </div>
+                        <div class="slider-group">
+                            <label>Acidity <span class="slider-value" id="acidity-value">Any</span></label>
+                            <input type="range" id="acidity-filter" min="0" max="5" value="0" step="1">
+                            <div class="slider-labels"><span>Any</span><span>Low</span><span>Medium</span><span>High</span></div>
+                        </div>
+                        <div class="slider-group">
+                            <label>Sweetness <span class="slider-value" id="sweetness-value">Any</span></label>
+                            <input type="range" id="sweetness-filter" min="0" max="5" value="0" step="1">
+                            <div class="slider-labels"><span>Any</span><span>Dry</span><span>Off-Dry</span><span>Sweet</span></div>
+                        </div>
+                        <div class="slider-group">
+                            <label>Fruitiness <span class="slider-value" id="fruitiness-value">Any</span></label>
+                            <input type="range" id="fruitiness-filter" min="0" max="5" value="0" step="1">
+                            <div class="slider-labels"><span>Any</span><span>Low</span><span>Medium</span><span>High</span></div>
+                        </div>
+                    </div>
+                    <button id="reset-filters" class="reset-btn">Reset All Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="map-section" class="map-section">
+            <div class="container">
+                <h2 class="section-title">Wine Regions of Europe</h2>
+                <p class="section-subtitle">Click on a country to explore its wine regions in detail</p>
+                <div class="map-wrapper">
+                    <div id="europe-map" class="europe-map"></div>
+                    <div id="country-back-btn" class="back-btn hidden">
+                        <button onclick="app.resetMap()">&#8592; Back to Europe</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Region Detail Panel -->
+        <section id="region-detail" class="region-detail hidden">
+            <div class="container">
+                <div class="detail-header">
+                    <h2 id="region-name"></h2>
+                    <p id="region-description"></p>
+                </div>
+                <div class="detail-content">
+                    <div class="detail-column">
+                        <h3>Key Grape Varieties</h3>
+                        <div id="grape-list" class="grape-list"></div>
+                    </div>
+                    <div class="detail-column">
+                        <h3>Notable Appellations</h3>
+                        <div id="appellation-list" class="appellation-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wine Detail Modal -->
+        <div id="wine-modal" class="modal hidden">
+            <div class="modal-overlay" onclick="app.closeModal()"></div>
+            <div class="modal-content">
+                <button class="modal-close" onclick="app.closeModal()">&times;</button>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Recommendations Section -->
+        <section id="recommendations" class="recommendations-section hidden">
+            <div class="container">
+                <h2 class="section-title">Recommended Wines For You</h2>
+                <p class="section-subtitle">Based on your taste preferences, here are wines to explore</p>
+                <div id="recommendation-list" class="recommendation-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 European Wine Explorer &mdash; An interactive guide to the wines of Europe</p>
+        </div>
+    </footer>
+
+    <script src="wine-data.js"></script>
+    <script src="map.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
